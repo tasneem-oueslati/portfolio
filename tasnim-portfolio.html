@@ -1,0 +1,783 @@
+<title>Tasnim Oueslati</title>
+<meta name="claude:search" content="Personal portfolio of Tasnim Oueslati, a third-year Business Computing student at ESSECT. Visitors browse her skills, eleven academic projects filterable by category, Coursera certifications with verify links, and contact details. Elegant black, gold and nude design with a light/dark toggle, French/English switch and interactive gold particles. A developer CV website.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap">
+<style>
+/* Layout: one centered column (max 1120px), fixed glass header, sections separated by thin gold hairlines; dark-first black & gold, light = warm ivory nude */
+:root {
+  --bg: #0b0a09;
+  --bg-soft: #14120f;
+  --card: rgba(28, 25, 21, 0.62);
+  --card-solid: #1a1713;
+  --line: rgba(201, 169, 97, 0.22);
+  --line-strong: rgba(201, 169, 97, 0.5);
+  --fg: #f5efe6;
+  --muted: #b9ad9c;
+  --gold: #c9a961;
+  --gold-2: #e8d5c4;
+  --rose: #d4a59a;
+  --on-gold: #17130d;
+  --shadow: 0 18px 50px rgba(0,0,0,0.45);
+  --particle: 201, 169, 97;
+  --font-body: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: "Cormorant Garamond", "Playfair Display", Georgia, "Times New Roman", serif;
+  --r-lg: 24px; --r-md: 16px; --r-pill: 999px;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #faf6f1; --bg-soft: #f3ece3; --card: rgba(255, 252, 248, 0.78); --card-solid: #fffcf8;
+    --line: rgba(168, 134, 63, 0.22); --line-strong: rgba(168, 134, 63, 0.55);
+    --fg: #2b2622; --muted: #6d6157; --gold: #a8863f; --gold-2: #c9a961; --rose: #b5776b; --on-gold: #fffaf2;
+    --shadow: 0 18px 40px rgba(90, 64, 30, 0.12); --particle: 168, 134, 63;
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #faf6f1; --bg-soft: #f3ece3; --card: rgba(255, 252, 248, 0.78); --card-solid: #fffcf8;
+  --line: rgba(168, 134, 63, 0.22); --line-strong: rgba(168, 134, 63, 0.55);
+  --fg: #2b2622; --muted: #6d6157; --gold: #a8863f; --gold-2: #c9a961; --rose: #b5776b; --on-gold: #fffaf2;
+  --shadow: 0 18px 40px rgba(90, 64, 30, 0.12); --particle: 168, 134, 63;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.65;
+  transition: background-color .5s ease, color .5s ease;
+  overflow-x: hidden;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--bg); }
+#particles { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); position: relative; z-index: 1; }
+
+/* Header */
+header.site {
+  position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; z-index: 50;
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+  transition: background-color .5s ease;
+}
+header.site .wrap { display: flex; align-items: center; gap: 20px; height: 68px; }
+.logo {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.7rem; letter-spacing: .04em;
+  text-decoration: none; color: var(--gold); display: inline-flex; align-items: center; gap: 10px;
+}
+.logo span { width: 40px; height: 40px; border: 1px solid var(--line-strong); border-radius: 50%; display: grid; place-items: center; font-size: 1.15rem; }
+nav.main { margin-left: auto; display: flex; gap: 4px; }
+nav.main a { text-decoration: none; font-size: .9rem; font-weight: 500; color: var(--muted); padding: 8px 12px; border-radius: var(--r-pill); transition: color .25s, background-color .25s; }
+nav.main a:hover, nav.main a.active { color: var(--fg); background: color-mix(in srgb, var(--gold) 12%, transparent); }
+.controls { display: flex; align-items: center; gap: 8px; }
+.lang { display: flex; border: 1px solid var(--line); border-radius: var(--r-pill); padding: 3px; }
+.lang button { font: 600 .75rem/1 var(--font-body); letter-spacing: .08em; padding: 7px 10px; border: 0; border-radius: var(--r-pill); background: transparent; color: var(--muted); cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--gold); color: var(--on-gold); }
+.icon-btn { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--gold); display: grid; place-items: center; cursor: pointer; transition: border-color .25s, transform .25s; }
+.icon-btn:hover { border-color: var(--gold); transform: rotate(-12deg); }
+.icon-btn svg { width: 18px; height: 18px; }
+.menu-btn { display: none; }
+
+/* Hero */
+.hero { padding-top: 150px; padding-bottom: 90px; }
+.hero-grid { display: grid; grid-template-columns: 1.25fr .9fr; gap: 56px; align-items: center; }
+.eyebrow { font-size: .78rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); display: flex; align-items: center; gap: 12px; }
+.eyebrow::before { content: ""; width: 32px; height: 1px; background: var(--gold); }
+h1.name {
+  font-family: var(--font-display); font-weight: 500; font-size: clamp(3rem, 8vw, 5.6rem); line-height: .98; margin: 18px 0 14px; letter-spacing: -.01em;
+  background: linear-gradient(110deg, var(--fg) 20%, var(--gold) 55%, var(--gold-2) 80%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+h1.name em { font-style: italic; }
+.role { font-size: 1.12rem; font-weight: 500; color: var(--fg); margin: 0 0 14px; }
+.intro { color: var(--muted); max-width: 56ch; margin: 0 0 30px; }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.btn {
+  display: inline-flex; align-items: center; gap: 9px; font: 600 .92rem/1 var(--font-body);
+  padding: 15px 24px; border-radius: var(--r-pill); text-decoration: none; cursor: pointer; border: 1px solid transparent;
+  transition: transform .25s, box-shadow .25s, background-color .25s, border-color .25s;
+}
+.btn svg { width: 17px; height: 17px; }
+.btn-gold { background: linear-gradient(120deg, var(--gold), var(--gold-2)); color: var(--on-gold); box-shadow: 0 8px 24px color-mix(in srgb, var(--gold) 30%, transparent); }
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 14px 32px color-mix(in srgb, var(--gold) 45%, transparent); }
+.btn-ghost { border-color: var(--line-strong); color: var(--fg); background: transparent; }
+.btn-ghost:hover { border-color: var(--gold); transform: translateY(-2px); }
+.socials { display: flex; gap: 10px; margin-left: 6px; }
+.socials a { width: 46px; height: 46px; }
+
+.portrait { position: relative; justify-self: center; width: min(360px, 100%); aspect-ratio: 1; max-width: 100%; }
+.portrait .ring { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 140deg, var(--gold), var(--gold-2), var(--rose), var(--gold)); padding: 3px; animation: spin 18s linear infinite; }
+.portrait .ring::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--bg); }
+.portrait .photo { position: absolute; inset: 14px; border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 30% 25%, var(--gold-2), var(--rose) 45%, var(--card-solid) 100%); display: grid; place-items: center; box-shadow: var(--shadow); }
+.portrait .photo img { width: 100%; height: 100%; object-fit: cover; }
+.portrait .mono { font-family: var(--font-display); font-size: 6rem; font-weight: 500; color: var(--on-gold); letter-spacing: .02em; }
+.portrait .badge {
+  position: absolute; bottom: 8%; left: -6%; background: var(--card-solid); border: 1px solid var(--line-strong);
+  border-radius: var(--r-md); padding: 10px 16px; box-shadow: var(--shadow); font-size: .82rem; line-height: 1.35;
+}
+.portrait .badge b { display: block; font-family: var(--font-display); font-size: 1.35rem; color: var(--gold); font-weight: 600; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Sections */
+section.block { padding-block: 84px; border-top: 1px solid var(--line); }
+.sec-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 40px; }
+h2 { font-family: var(--font-display); font-weight: 500; font-size: clamp(2.2rem, 5vw, 3.2rem); line-height: 1.05; margin: 10px 0 0; text-wrap: balance; }
+h2 em { color: var(--gold); }
+.sec-head p { color: var(--muted); max-width: 46ch; margin: 0; }
+
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease, background-color .5s ease;
+}
+.card:hover { transform: translateY(-4px); border-color: var(--line-strong); box-shadow: var(--shadow), 0 0 0 1px color-mix(in srgb, var(--gold) 15%, transparent); }
+
+/* Skills */
+.skills { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
+.skill { padding: 26px; grid-column: span 2; min-width: 0; }
+.skill.wide { grid-column: span 3; }
+.skill h3 { margin: 0 0 4px; font-size: 1.02rem; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+.skill h3 svg { width: 20px; height: 20px; color: var(--gold); flex: none; }
+.skill .count { font-size: .78rem; color: var(--muted); margin: 0 0 16px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-size: .8rem; font-weight: 500; padding: 6px 12px; border-radius: var(--r-pill); border: 1px solid var(--line); color: var(--fg); background: color-mix(in srgb, var(--gold) 6%, transparent); }
+
+/* Projects */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.filters button { font: 500 .85rem/1 var(--font-body); padding: 10px 16px; border-radius: var(--r-pill); border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; transition: all .25s; }
+.filters button:hover { color: var(--fg); border-color: var(--line-strong); }
+.filters button[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--on-gold); }
+.filters button .n { font-variant-numeric: tabular-nums; opacity: .7; margin-left: 4px; }
+.projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.project { padding: 26px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.project[hidden] { display: none !important; }
+.project .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.project .cat { font-size: .7rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+.project .num { font-family: var(--font-display); font-size: 1.1rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.project h3 { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.55rem; line-height: 1.15; overflow-wrap: anywhere; }
+.project p { margin: 0; color: var(--muted); font-size: .92rem; flex: 1; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 6px; border-top: 1px dashed var(--line); }
+.tag { font-size: .72rem; font-weight: 600; padding: 4px 10px; border-radius: 6px; color: var(--rose); background: color-mix(in srgb, var(--rose) 12%, transparent); }
+
+/* Certifications */
+.certs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.cert { padding: 26px; display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start; min-width: 0; }
+.seal { width: 58px; height: 58px; border-radius: 50%; border: 1px solid var(--line-strong); display: grid; place-items: center; color: var(--gold); background: color-mix(in srgb, var(--gold) 8%, transparent); }
+.seal svg { width: 26px; height: 26px; }
+.cert h3 { margin: 0 0 4px; font-size: 1.05rem; font-weight: 600; line-height: 1.35; }
+.cert .meta { margin: 0 0 14px; color: var(--muted); font-size: .86rem; }
+.cert .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.cert .date { font-size: .8rem; font-weight: 600; color: var(--gold); font-variant-numeric: tabular-nums; }
+.verify { font-size: .82rem; font-weight: 600; text-decoration: none; color: var(--fg); display: inline-flex; align-items: center; gap: 6px; border-bottom: 1px solid var(--line-strong); padding-bottom: 2px; }
+.verify:hover { color: var(--gold); border-color: var(--gold); }
+.verify svg { width: 14px; height: 14px; }
+.cert .id { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .72rem; color: var(--muted); letter-spacing: .06em; }
+
+/* Contact */
+.contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 24px; }
+.contact-info { padding: 30px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.ci { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.ci:last-child { border-bottom: 0; }
+.ci .ic { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--gold); border: 1px solid var(--line); }
+.ci .ic svg { width: 18px; height: 18px; }
+.ci small { display: block; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.ci .val { font-weight: 600; font-size: .95rem; overflow-wrap: anywhere; user-select: all; }
+.ci a.val { text-decoration: none; user-select: auto; }
+.ci a.val:hover { color: var(--gold); }
+.copy { font: 600 .72rem/1 var(--font-body); padding: 8px 12px; border-radius: var(--r-pill); border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }
+.copy:hover { color: var(--gold); border-color: var(--gold); }
+form.contact { padding: 30px; display: grid; gap: 16px; min-width: 0; }
+.field { display: grid; gap: 6px; }
+.field label { font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.field input, .field textarea {
+  font: 400 .95rem/1.5 var(--font-body); color: var(--fg); background: color-mix(in srgb, var(--bg) 60%, transparent);
+  border: 1px solid var(--line); border-radius: 14px; padding: 13px 16px; width: 100%; transition: border-color .25s;
+}
+.field textarea { min-height: 130px; resize: vertical; }
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 18%, transparent); }
+.form-note { font-size: .88rem; border-radius: 14px; padding: 14px 16px; border: 1px solid var(--line-strong); background: color-mix(in srgb, var(--gold) 8%, transparent); }
+.form-note a { color: var(--gold); font-weight: 600; }
+
+footer { border-top: 1px solid var(--line); padding-block: 30px; position: relative; z-index: 1; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: .85rem; }
+
+/* CV modal */
+dialog#cv { width: min(640px, calc(100% - 32px)); max-height: 86vh; border: 1px solid var(--line-strong); border-radius: var(--r-lg); background: var(--card-solid); color: var(--fg); padding: 0; box-shadow: var(--shadow); }
+dialog#cv::backdrop { background: rgba(8, 6, 4, .6); backdrop-filter: blur(4px); }
+.cv-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 22px; border-bottom: 1px solid var(--line); }
+.cv-head h3 { margin: 0; font-family: var(--font-display); font-size: 1.6rem; font-weight: 600; }
+#cvText { margin: 0; padding: 22px; font: 400 .82rem/1.6 ui-monospace, "SF Mono", Menlo, monospace; white-space: pre-wrap; overflow: auto; max-height: 55vh; color: var(--fg); }
+.cv-foot { display: flex; flex-wrap: wrap; gap: 10px; padding: 16px 22px; border-top: 1px solid var(--line); }
+.cv-foot .btn { padding: 12px 18px; font-size: .85rem; }
+
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); opacity: 0; background: var(--gold); color: var(--on-gold); font-weight: 600; font-size: .88rem; padding: 12px 20px; border-radius: var(--r-pill); transition: all .3s; z-index: 100; pointer-events: none; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* Reveal on scroll: visible by default, gently animated when JS is ready */
+.reveal { transition: opacity .7s ease, transform .7s ease; }
+.js .reveal.pending { opacity: .001; transform: translateY(18px); }
+
+/* Responsive */
+@media (max-width: 960px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+  .portrait { order: -1; width: min(260px, 80%); }
+  .portrait .mono { font-size: 4.4rem; }
+  .projects { grid-template-columns: repeat(2, 1fr); }
+  .skills { grid-template-columns: repeat(2, 1fr); }
+  .skill, .skill.wide { grid-column: span 1; }
+  .skill.full-md { grid-column: span 2; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .menu-btn { display: grid; }
+  nav.main { position: absolute; top: 68px; left: 0; right: 0; flex-direction: column; gap: 0; padding: 10px max(16px, env(safe-area-inset-right, 0px)) 16px max(16px, env(safe-area-inset-left, 0px)); background: var(--bg); border-bottom: 1px solid var(--line); display: none; }
+  nav.main.open { display: flex; }
+  nav.main a { padding: 12px; }
+  .controls { margin-left: auto; }
+}
+@media (max-width: 640px) {
+  .hero { padding-top: 120px; padding-bottom: 64px; }
+  .projects, .certs, .skills { grid-template-columns: 1fr; }
+  .skill.full-md { grid-column: span 1; }
+  section.block { padding-block: 64px; }
+  .cert { grid-template-columns: 1fr; }
+  .ci { grid-template-columns: 40px 1fr; }
+  .ci .copy { grid-column: 2; justify-self: start; }
+  .portrait .badge { left: -4%; }
+  .logo span { width: 36px; height: 36px; font-size: 1rem; }
+  .lang button { padding: 7px 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+</style>
+
+<canvas id="particles" aria-hidden="true"></canvas>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#home" aria-label="Tasnim Oueslati"><span>TO</span></a>
+    <nav class="main" id="nav">
+      <a href="#home" data-i18n="nav.home">Accueil</a>
+      <a href="#skills" data-i18n="nav.skills">Compétences</a>
+      <a href="#projects" data-i18n="nav.projects">Projets</a>
+      <a href="#certifications" data-i18n="nav.certs">Certifications</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <div class="controls">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle theme">
+        <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+        <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7Z"/></svg>
+      </button>
+      <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow" data-i18n="hero.eyebrow">Portfolio · 2026/2027</div>
+        <h1 class="name">Tasnim<br><em>Oueslati</em></h1>
+        <p class="role" data-i18n="hero.role">Étudiante en Business Computing · Développeuse Web &amp; Mobile</p>
+        <p class="intro" data-i18n="hero.intro">En 3ème année Business Computing à l'ESSECT, je conçois des applications web, mobiles et ERP qui répondent à de vrais besoins métier, du code PHP/Laravel et Flutter jusqu'à la configuration d'Odoo, avec un œil créatif nourri par le design et la vidéo.</p>
+        <div class="btns">
+          <button type="button" class="btn btn-gold" id="cvBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+            <span data-i18n="hero.cv">Voir mon CV</span>
+          </button>
+          <a class="btn btn-ghost" href="#contact" data-i18n="hero.contact">Me contacter</a>
+          <div class="socials">
+            <a class="icon-btn" href="https://www.linkedin.com/in/tasnim-oueslatii/" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4v11H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2 3.77-2 4.03 0 4.78 2.6 4.78 6v5.4h-4v-4.8c0-1.15-.02-2.62-1.6-2.62-1.6 0-1.85 1.25-1.85 2.54v4.88h-4z"/></svg>
+            </a>
+            <a class="icon-btn" href="https://github.com/tasneem-oueslati" target="_blank" rel="noopener" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="portrait">
+        <div class="ring"></div>
+        <div class="photo">
+          <span class="mono" id="mono">TO</span>
+          <img id="pdp" alt="Tasnim Oueslati" src="https://github.com/tasneem-oueslati/portfolio/blob/main/pdp.png?raw=true" hidden>
+        </div>
+        <div class="badge"><b>ESSECT</b><span data-i18n="hero.badge">3ème année · Business Computing</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="skills">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="eyebrow" data-i18n="skills.eyebrow">Compétences</div>
+          <h2 data-i18n-html="skills.title">Du code au <em>business</em></h2>
+        </div>
+        <p data-i18n="skills.lead">Des langages de programmation aux ERP, en passant par la création visuelle : une boîte à outils pensée pour l'informatique de gestion.</p>
+      </div>
+      <div class="skills" id="skillsGrid"></div>
+    </div>
+  </section>
+
+  <section class="block" id="projects">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="eyebrow" data-i18n="projects.eyebrow">Projets académiques · 2023–2026</div>
+          <h2 data-i18n-html="projects.title">Onze projets, <em>un parcours</em></h2>
+        </div>
+        <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+      </div>
+      <div class="projects" id="projectsGrid"></div>
+    </div>
+  </section>
+
+  <section class="block" id="certifications">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="eyebrow" data-i18n="certs.eyebrow">Certifications</div>
+          <h2 data-i18n-html="certs.title">Certifiée par <em>Coursera</em></h2>
+        </div>
+        <p data-i18n="certs.lead">Chaque certificat peut être vérifié en ligne grâce à son identifiant officiel.</p>
+      </div>
+      <div class="certs" id="certsGrid"></div>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="eyebrow" data-i18n="contact.eyebrow">Contact</div>
+          <h2 data-i18n-html="contact.title">Travaillons <em>ensemble</em></h2>
+        </div>
+        <p data-i18n="contact.lead">Stage, projet ou simple question : écrivez-moi, je réponds rapidement.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="card contact-info reveal">
+          <div class="ci">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
+            <div><small>Email</small><span class="val">weslatitasneem@gmail.com</span></div>
+            <button type="button" class="copy" data-copy="weslatitasneem@gmail.com" data-i18n="contact.copy">Copier</button>
+          </div>
+          <div class="ci">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg></div>
+            <div><small data-i18n="contact.phone">Téléphone</small><span class="val">+216 29 531 001</span></div>
+            <button type="button" class="copy" data-copy="+216 29 531 001" data-i18n="contact.copy">Copier</button>
+          </div>
+          <div class="ci">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4v11H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2 3.77-2 4.03 0 4.78 2.6 4.78 6v5.4h-4v-4.8c0-1.150-.02-2.62-1.6-2.62-1.6 0-1.85 1.25-1.85 2.54v4.88h-4z"/></svg></div>
+            <div><small>LinkedIn</small><a class="val" href="https://www.linkedin.com/in/tasnim-oueslatii/" target="_blank" rel="noopener">in/tasnim-oueslatii</a></div>
+          </div>
+          <div class="ci">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.160-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></div>
+            <div><small>GitHub</small><a class="val" href="https://github.com/tasneem-oueslati" target="_blank" rel="noopener">tasneem-oueslati</a></div>
+          </div>
+        </div>
+        <form class="card contact reveal" id="contactForm" novalidate>
+          <div class="field"><label for="cName" data-i18n="form.name">Nom</label><input id="cName" name="name" required autocomplete="name"></div>
+          <div class="field"><label for="cEmail" data-i18n="form.email">Email</label><input id="cEmail" name="email" type="email" required autocomplete="email"></div>
+          <div class="field"><label for="cMsg" data-i18n="form.message">Message</label><textarea id="cMsg" name="message" required></textarea></div>
+          <div><button class="btn btn-gold" type="submit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+            <span data-i18n="form.send">Préparer le message</span></button></div>
+          <div class="form-note" id="formNote" role="status" hidden></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Tasnim Oueslati · ESSECT</span>
+    <span data-i18n="footer.made">Conçu avec soin, en noir &amp; or.</span>
+  </div>
+</footer>
+
+<dialog id="cv" aria-labelledby="cvTitle">
+  <div class="cv-head"><h3 id="cvTitle" data-i18n="cv.title">Mon CV</h3>
+    <button type="button" class="icon-btn" id="cvClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <pre id="cvText"></pre>
+  <div class="cv-foot">
+    <button type="button" class="btn btn-gold" id="cvCopy"><span data-i18n="cv.copy">Copier le CV</span></button>
+    <button type="button" class="btn btn-ghost" id="cvDownload"><span data-i18n="cv.download">Télécharger (.txt)</span></button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+document.documentElement.classList.add('js');
+
+const ICONS = {
+  code: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg>',
+  web: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
+  erp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+  creative: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.6-.8 1.6-1.6 0-.5-.2-.8-.5-1.1-.3-.3-.5-.7-.5-1.1 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5c0-4.1-4-7.6-9-7.6Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg>',
+  soft: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14.5a5 5 0 0 1 4.5 5"/></svg>',
+  seal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 13.8-1.5 7.2 5-2.5 5 2.5-1.5-7.2"/><path d="m9.5 9 1.8 1.8L14.8 7.3"/></svg>',
+  ext: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4 10 14M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>'
+};
+
+const SKILLS = [
+  { icon: 'code', cls: 'wide', fr: 'Programmation', en: 'Programming', items: ['C#', 'Java', 'Python', 'C', 'JavaScript', 'PHP', { fr: 'Programmation orientée objet (POO)', en: 'Object-Oriented Programming (OOP)' }] },
+  { icon: 'web', cls: 'wide', fr: 'Développement web', en: 'Web development', items: ['HTML', 'CSS', 'JavaScript', 'Laravel', 'MySQL', { fr: 'Développement web', en: 'Web development' }] },
+  { icon: 'erp', cls: '', fr: 'Business & ERP', en: 'Business & ERP', items: ['Odoo', 'E-business'] },
+  { icon: 'creative', cls: '', fr: 'Création & multimédia', en: 'Creative & multimedia', items: ['Adobe Photoshop', 'Adobe Premiere Pro', 'After Effects', 'CapCut'] },
+  { icon: 'soft', cls: 'full-md', fr: 'Savoir-être', en: 'Soft skills', items: [{ fr: 'Créativité', en: 'Creativity' }, { fr: "Travail d'équipe", en: 'Teamwork' }] }
+];
+
+const CATS = {
+  all: { fr: 'Tous', en: 'All' }, web: { fr: 'Web', en: 'Web' }, mobile: { fr: 'Mobile', en: 'Mobile' },
+  erp: { fr: 'ERP', en: 'ERP' }, desktop: { fr: 'Desktop', en: 'Desktop' }, other: { fr: 'Autres', en: 'Other' }
+};
+
+const PROJECTS = [
+  { name: 'ChallengeHub', cats: ['web'], tags: ['PHP', 'OOP', 'MVC'],
+    fr: "Application web développée en programmation orientée objet selon l'architecture MVC.",
+    en: 'Web application built with object-oriented programming and the MVC architecture.' },
+  { name: 'Laravel E-commerce', cats: ['web'], tags: ['Laravel', 'PHP'],
+    fr: 'Site e-commerce avec gestion des produits et des achats en ligne.',
+    en: 'E-commerce website with product and online shopping management features.' },
+  { name: 'Bloom Accessories', cats: ['erp'], tags: ['Odoo'],
+    fr: "Création et configuration d'une activité e-commerce spécialisée dans les accessoires de mode.",
+    en: 'Creation and configuration of an e-commerce business specializing in fashion accessories.' },
+  { name: 'Natura Beauty', cats: ['erp'], tags: ['Odoo'],
+    fr: "Plateforme de gestion en ligne pour une activité de beauté et de cosmétiques.",
+    en: 'Online management platform for a beauty and cosmetics business.' },
+  { name: 'Coach_Productivite', cats: ['desktop'], tags: ['Java', 'JavaFX', 'Maven'],
+    fr: "Application desktop pour soutenir la productivité et l'organisation personnelle.",
+    en: 'Desktop application designed to support productivity and personal organization.' },
+  { name: 'CampusSave', cats: ['web', 'mobile'], tags: ['React.js', 'Flutter', 'Node.js', 'Express', 'Firebase'],
+    fr: 'Plateforme qui met en relation étudiants et restaurants pour acheter les invendus à prix réduit, avec réservation et paiement électronique.',
+    en: 'Platform connecting students with restaurants to buy unsold food at reduced prices, with reservations and electronic payment.' },
+  { name: 'Mon CVAPP', cats: ['mobile'], tags: ['Flutter', 'Dart'],
+    fr: "Application mobile pour créer et présenter un CV personnel.",
+    en: 'Mobile application for creating and presenting a personal CV.' },
+  { name: 'Gestion de Flotte et Livraison Express', cats: ['mobile'], tags: ['Flutter'],
+    fr: 'Application mobile de gestion de flotte de véhicules et de suivi des livraisons express.',
+    en: 'Mobile application for managing vehicle fleets and tracking express deliveries.' },
+  { name: 'CafeESSECT', cats: ['other'], tags: ['Jira', 'Scrum', 'Agile'],
+    fr: "Conception et gestion d'un système de gestion de café avec les méthodes Agile.",
+    en: 'Design and management of a café management system using Agile project management.' },
+  { name: 'EDI', sub: { fr: 'Échange de données informatisé', en: 'Electronic Data Interchange' }, cats: ['other'], tags: [{ fr: 'Présentation académique', en: 'Academic presentation' }],
+    fr: "Présentation sur l'échange électronique de documents commerciaux entre organisations.",
+    en: 'Presentation explaining the electronic exchange of business documents between organizations.' },
+  { name: 'Chiffrement de Polybe', cats: ['other'], tags: [{ fr: 'Algorithmique', en: 'Algorithms' }, { fr: 'Programmation', en: 'Programming' }],
+    fr: 'Implémentation du carré de Polybe pour chiffrer des messages avec une matrice de caractères 5×5.',
+    en: 'Implementation of the Polybius cipher to encrypt messages using a 5×5 character matrix.' }
+];
+
+const CERTS = [
+  { title: 'Programming Foundations with JavaScript, HTML and CSS', org: 'Duke University · Coursera', date: [2025, 3, 28], id: 'IXKBOXZ3TTC8' },
+  { title: 'Java Programming: Solving Problems with Software', org: 'Duke University · Coursera', date: [2025, 5, 30], id: 'CDYSD8YO5V00' },
+  { title: 'Business English: Networking', org: 'University of Washington · Coursera', date: [2025, 3, 14], id: 'FR3HZ7E9ZY6P' },
+  { title: 'Business English: Meetings', org: 'University of Washington · Coursera', date: [2025, 3, 27], id: 'A8BE7Y4NN6SE' }
+];
+
+const I18N = {
+  fr: {
+    'nav.home': 'Accueil', 'nav.skills': 'Compétences', 'nav.projects': 'Projets', 'nav.certs': 'Certifications', 'nav.contact': 'Contact',
+    'hero.eyebrow': 'Portfolio · 2026/2027',
+    'hero.role': 'Étudiante en Business Computing · Développeuse Web & Mobile',
+    'hero.intro': "En 3ème année Business Computing à l'ESSECT, je conçois des applications web, mobiles et ERP qui répondent à de vrais besoins métier, du code PHP/Laravel et Flutter jusqu'à la configuration d'Odoo, avec un œil créatif nourri par le design et la vidéo.",
+    'hero.cv': 'Voir mon CV', 'hero.contact': 'Me contacter', 'hero.badge': '3ème année · Business Computing',
+    'skills.eyebrow': 'Compétences', 'skills.title': 'Du code au <em>business</em>',
+    'skills.lead': "Des langages de programmation aux ERP, en passant par la création visuelle : une boîte à outils pensée pour l'informatique de gestion.",
+    'skills.count': n => n + (n > 1 ? ' compétences' : ' compétence'),
+    'projects.eyebrow': 'Projets académiques · 2023–2026', 'projects.title': 'Onze projets, <em>un parcours</em>',
+    'certs.eyebrow': 'Certifications', 'certs.title': 'Certifiée par <em>Coursera</em>',
+    'certs.lead': 'Chaque certificat peut être vérifié en ligne grâce à son identifiant officiel.', 'certs.verify': 'Vérifier',
+    'contact.eyebrow': 'Contact', 'contact.title': 'Travaillons <em>ensemble</em>',
+    'contact.lead': 'Stage, projet ou simple question : écrivez-moi, je réponds rapidement.',
+    'contact.copy': 'Copier', 'contact.phone': 'Téléphone', 'copied': 'Copié',
+    'form.name': 'Nom', 'form.email': 'Email', 'form.message': 'Message', 'form.send': 'Préparer le message',
+    'form.missing': 'Merci de remplir votre nom, un email valide et votre message.',
+    'form.ready': 'Votre message est prêt. <a href="{mailto}">Ouvrir dans ma messagerie</a> ou <a href="#" data-copymsg>copier le message</a> et l\'envoyer à weslatitasneem@gmail.com.',
+    'footer.made': 'Conçu avec soin, en noir & or.',
+    'cv.title': 'Mon CV', 'cv.copy': 'Copier le CV', 'cv.download': 'Télécharger (.txt)',
+    'mail.subject': 'Contact via portfolio – {name}'
+  },
+  en: {
+    'nav.home': 'Home', 'nav.skills': 'Skills', 'nav.projects': 'Projects', 'nav.certs': 'Certifications', 'nav.contact': 'Contact',
+    'hero.eyebrow': 'Portfolio · 2026/2027',
+    'hero.role': 'Business Computing Student · Web & Mobile Developer',
+    'hero.intro': 'A third-year Business Computing student at ESSECT, I build web, mobile and ERP applications that solve real business needs, from PHP/Laravel and Flutter code to Odoo configuration, with a creative eye shaped by design and video.',
+    'hero.cv': 'View my CV', 'hero.contact': 'Contact me', 'hero.badge': '3rd year · Business Computing',
+    'skills.eyebrow': 'Skills', 'skills.title': 'From code to <em>business</em>',
+    'skills.lead': 'From programming languages to ERP systems and visual design: a toolkit built for business computing.',
+    'skills.count': n => n + (n > 1 ? ' skills' : ' skill'),
+    'projects.eyebrow': 'Academic projects · 2023–2026', 'projects.title': 'Eleven projects, <em>one journey</em>',
+    'certs.eyebrow': 'Certifications', 'certs.title': 'Certified on <em>Coursera</em>',
+    'certs.lead': 'Every certificate can be verified online with its official ID.', 'certs.verify': 'Verify',
+    'contact.eyebrow': 'Contact', 'contact.title': "Let's work <em>together</em>",
+    'contact.lead': 'Internship, project or a simple question: write to me and I will get back to you quickly.',
+    'contact.copy': 'Copy', 'contact.phone': 'Phone', 'copied': 'Copied',
+    'form.name': 'Name', 'form.email': 'Email', 'form.message': 'Message', 'form.send': 'Prepare message',
+    'form.missing': 'Please fill in your name, a valid email and your message.',
+    'form.ready': 'Your message is ready. <a href="{mailto}">Open in my email app</a> or <a href="#" data-copymsg>copy the message</a> and send it to weslatitasneem@gmail.com.',
+    'footer.made': 'Crafted with care, in black & gold.',
+    'cv.title': 'My CV', 'cv.copy': 'Copy CV', 'cv.download': 'Download (.txt)',
+    'mail.subject': 'Portfolio contact – {name}'
+  }
+};
+
+let lang = 'fr';
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+};
+const t = k => I18N[lang][k];
+const L = v => typeof v === 'string' ? v : v[lang];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fmtDate = d => new Date(d[0], d[1], d[2]).toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric' });
+
+function renderSkills() {
+  document.getElementById('skillsGrid').innerHTML = SKILLS.map(s => `
+    <article class="card skill ${s.cls} reveal">
+      <h3>${ICONS[s.icon]}${esc(s[lang])}</h3>
+      <p class="count">${t('skills.count')(s.items.length)}</p>
+      <div class="chips">${s.items.map(i => `<span class="chip">${esc(L(i))}</span>`).join('')}</div>
+    </article>`).join('');
+}
+
+let filter = 'all';
+function renderFilters() {
+  document.getElementById('filters').innerHTML = Object.keys(CATS).map(k => {
+    const n = k === 'all' ? PROJECTS.length : PROJECTS.filter(p => p.cats.includes(k)).length;
+    return `<button type="button" data-filter="${k}" aria-pressed="${k === filter}">${CATS[k][lang]}<span class="n">${n}</span></button>`;
+  }).join('');
+}
+function renderProjects() {
+  document.getElementById('projectsGrid').innerHTML = PROJECTS.map((p, i) => `
+    <article class="card project reveal" data-cats="${p.cats.join(' ')}" ${filter !== 'all' && !p.cats.includes(filter) ? 'hidden' : ''}>
+      <div class="top"><span class="cat">${p.cats.map(c => CATS[c][lang]).join(' · ')}</span><span class="num">${String(i + 1).padStart(2, '0')}</span></div>
+      <h3>${esc(p.name)}</h3>
+      ${p.sub ? `<span class="cat" style="letter-spacing:.06em;text-transform:none;font-size:.8rem">${esc(p.sub[lang])}</span>` : ''}
+      <p>${esc(p[lang])}</p>
+      <div class="tags">${p.tags.map(tg => `<span class="tag">${esc(L(tg))}</span>`).join('')}</div>
+    </article>`).join('');
+}
+function renderCerts() {
+  document.getElementById('certsGrid').innerHTML = CERTS.map(c => `
+    <article class="card cert reveal">
+      <div class="seal">${ICONS.seal}</div>
+      <div>
+        <h3>${esc(c.title)}</h3>
+        <p class="meta">${esc(c.org)}</p>
+        <div class="row">
+          <span class="date">${fmtDate(c.date)}</span>
+          <a class="verify" href="https://coursera.org/verify/${c.id}" target="_blank" rel="noopener">${t('certs.verify')} ${ICONS.ext}</a>
+        </div>
+        <div class="id">ID · ${c.id}</div>
+      </div>
+    </article>`).join('');
+}
+
+function applyLang(l) {
+  lang = l; store.set('to-lang', l);
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-i18n]').forEach(el => { const v = t(el.dataset.i18n); if (typeof v === 'string') el.textContent = v; });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+  renderSkills(); renderFilters(); renderProjects(); renderCerts();
+  document.getElementById('formNote').hidden = true;
+  observeReveals();
+}
+
+/* Theme */
+const root = document.documentElement;
+function isDark() {
+  const th = root.dataset.theme;
+  if (th) return th === 'dark';
+  return !window.matchMedia('(prefers-color-scheme: light)').matches;
+}
+function syncThemeIcon() {
+  const dark = isDark();
+  document.getElementById('iconSun').hidden = !dark;
+  document.getElementById('iconMoon').hidden = dark;
+}
+const savedTheme = store.get('to-theme');
+if (savedTheme === 'light' || savedTheme === 'dark') root.dataset.theme = savedTheme;
+syncThemeIcon();
+document.getElementById('themeBtn').addEventListener('click', () => {
+  root.dataset.theme = isDark() ? 'light' : 'dark';
+  store.set('to-theme', root.dataset.theme);
+  syncThemeIcon();
+});
+window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', syncThemeIcon);
+
+/* Language & filters */
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
+document.getElementById('filters').addEventListener('click', e => {
+  const b = e.target.closest('button[data-filter]'); if (!b) return;
+  filter = b.dataset.filter;
+  document.querySelectorAll('#filters button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  document.querySelectorAll('.project').forEach(p => { p.hidden = filter !== 'all' && !p.dataset.cats.split(' ').includes(filter); });
+});
+
+/* Mobile menu */
+const nav = document.getElementById('nav'), menuBtn = document.getElementById('menuBtn');
+menuBtn.addEventListener('click', () => { const o = nav.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', o); });
+nav.addEventListener('click', e => { if (e.target.closest('a')) { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); } });
+
+/* Active nav link */
+const sections = ['home', 'skills', 'projects', 'certifications', 'contact'].map(id => document.getElementById(id));
+const navObs = new IntersectionObserver(entries => {
+  entries.forEach(en => { if (en.isIntersecting) document.querySelectorAll('nav.main a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id)); });
+}, { rootMargin: '-45% 0px -50% 0px' });
+sections.forEach(s => navObs.observe(s));
+
+/* Reveal: only animate items that start below the fold, so the first frame is complete */
+let revealObs;
+function observeReveals() {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  revealObs = revealObs || new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.remove('pending'); revealObs.unobserve(en.target); } });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal:not(.seen)').forEach(el => {
+    el.classList.add('seen');
+    if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('pending'); revealObs.observe(el); }
+  });
+}
+
+/* Toast & copy */
+const toast = document.getElementById('toast'); let toastTimer;
+function showToast(msg) { toast.textContent = msg; toast.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 1800); }
+function copyText(text, selectEl) {
+  const fallback = () => { if (selectEl) { const r = document.createRange(); r.selectNodeContents(selectEl); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast(t('copied') + ' ✓')).catch(fallback);
+  } else fallback();
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-copy]');
+  if (b) copyText(b.dataset.copy, b.previousElementSibling && b.previousElementSibling.querySelector('.val'));
+});
+
+/* Profile photo with monogram fallback */
+const img = document.getElementById('pdp');
+img.addEventListener('load', () => { img.hidden = false; document.getElementById('mono').hidden = true; });
+if (img.complete && img.naturalWidth) { img.hidden = false; document.getElementById('mono').hidden = true; }
+
+/* CV */
+function cvText() {
+  const line = '─'.repeat(44);
+  const fr = lang === 'fr';
+  const skills = SKILLS.map(s => `• ${s[lang]} : ${s.items.map(L).join(', ')}`).join('\n');
+  const projects = PROJECTS.map(p => `• ${p.name} (${p.tags.map(L).join(', ')})\n  ${p[lang]}`).join('\n');
+  const certs = CERTS.map(c => `• ${c.title} | ${c.org} | ${fmtDate(c.date)}\n  https://coursera.org/verify/${c.id}`).join('\n');
+  return `TASNIM OUESLATI
+${fr ? 'Étudiante en 3ème année Business Computing | ESSECT | 2026/2027' : '3rd-year Business Computing student | ESSECT | 2026/2027'}
+Email : weslatitasneem@gmail.com | Tél : +216 29 531 001
+LinkedIn : https://www.linkedin.com/in/tasnim-oueslatii/
+GitHub : https://github.com/tasneem-oueslati
+${line}
+${fr ? 'FORMATION' : 'EDUCATION'}
+• ${fr ? 'Licence Business Computing (3ème année), ESSECT, 2026/2027' : 'Bachelor in Business Computing (3rd year), ESSECT, 2026/2027'}
+${line}
+${fr ? 'COMPÉTENCES' : 'SKILLS'}
+${skills}
+${line}
+${fr ? 'PROJETS ACADÉMIQUES (2023–2026)' : 'ACADEMIC PROJECTS (2023–2026)'}
+${projects}
+${line}
+CERTIFICATIONS
+${certs}
+`;
+}
+const dlg = document.getElementById('cv');
+document.getElementById('cvBtn').addEventListener('click', () => {
+  document.getElementById('cvText').textContent = cvText();
+  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+});
+document.getElementById('cvClose').addEventListener('click', () => dlg.close());
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+document.getElementById('cvCopy').addEventListener('click', () => copyText(cvText(), document.getElementById('cvText')));
+document.getElementById('cvDownload').addEventListener('click', () => {
+  const blob = new Blob([cvText()], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'CV_Tasnim_Oueslati.txt';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+});
+
+/* Contact form: prepares an email (no server) */
+let lastMsg = '';
+document.getElementById('contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('cName').value.trim();
+  const email = document.getElementById('cEmail').value.trim();
+  const msg = document.getElementById('cMsg').value.trim();
+  const note = document.getElementById('formNote');
+  note.hidden = false;
+  if (!name || !msg || !/^\S+@\S+\.\S+$/.test(email)) { note.textContent = t('form.missing'); return; }
+  lastMsg = `${msg}\n\n— ${name} (${email})`;
+  const mailto = 'mailto:weslatitasneem@gmail.com?subject=' + encodeURIComponent(t('mail.subject').replace('{name}', name)) + '&body=' + encodeURIComponent(lastMsg);
+  note.innerHTML = t('form.ready').replace('{mailto}', esc(mailto));
+});
+document.getElementById('formNote').addEventListener('click', e => {
+  if (e.target.matches('[data-copymsg]')) { e.preventDefault(); copyText(lastMsg); }
+});
+
+/* Gold particle canvas */
+(function particles() {
+  const cv = document.getElementById('particles'), ctx = cv.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W, H, pts = [], mouse = { x: -9999, y: -9999 }, dpr = Math.min(devicePixelRatio || 1, 2);
+  function color() { return getComputedStyle(root).getPropertyValue('--particle').trim() || '201,169,97'; }
+  function resize() {
+    W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(Math.min(110, W * H / 14000));
+    pts = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35, r: Math.random() * 1.8 + .5 }));
+  }
+  function frame() {
+    const c = color();
+    ctx.clearRect(0, 0, W, H);
+    for (const p of pts) {
+      const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx, dy);
+      if (d < 130 && d > 0) { p.x += dx / d * 1.6; p.y += dy / d * 1.6; }
+      if (!reduce) { p.x += p.vx; p.y += p.vy; }
+      if (p.x < 0 || p.x > W) p.vx *= -1;
+      if (p.y < 0 || p.y > H) p.vy *= -1;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${c}, .75)`; ctx.fill();
+    }
+    for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+      const a = pts[i], b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < 120) { ctx.strokeStyle = `rgba(${c}, ${(1 - d / 120) * .22})`; ctx.lineWidth = .7; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+    }
+    for (const p of pts) {
+      const d = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+      if (d < 180) { ctx.strokeStyle = `rgba(${c}, ${(1 - d / 180) * .45})`; ctx.lineWidth = .8; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke(); }
+    }
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  addEventListener('resize', () => { resize(); if (reduce) frame(); });
+  addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; if (reduce) frame(); });
+  addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; });
+  resize(); frame();
+})();
+
+/* Init */
+const savedLang = store.get('to-lang');
+applyLang(savedLang === 'en' ? 'en' : 'fr');
+</script>
