@@ -1,6 +1,18 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Portfolio de Tasnim Oueslati, étudiante en 3ème année Business Computing à l'ESSECT : projets web, mobile et ERP, compétences et certifications.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tasnim Oueslati | Portfolio">
+<meta property="og:description" content="Étudiante en Business Computing (ESSECT). Projets web, mobile et ERP, compétences et certifications.">
+<meta property="og:url" content="https://tasneem-oueslati.github.io/portfolio/">
+<meta property="og:image" content="https://tasneem-oueslati.github.io/portfolio/pdp.png">
+<meta name="twitter:card" content="summary">
+<style>html{padding:0}body{margin:0}img{max-width:100%}</style>
 <title>Tasnim Oueslati</title>
 <meta name="claude:search" content="Personal portfolio of Tasnim Oueslati, a third-year Business Computing student at ESSECT. Visitors browse her skills, eleven academic projects filterable by category, Coursera certifications with verify links, and contact details. Elegant black, gold and nude design with a light/dark toggle, French/English switch and interactive gold particles. A developer CV website.">
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap">
@@ -257,7 +269,8 @@ dialog#cv::backdrop { background: rgba(8, 6, 4, .6); backdrop-filter: blur(4px);
   html { scroll-behavior: auto; }
 }
 </style>
-
+</head>
+<body>
 <canvas id="particles" aria-hidden="true"></canvas>
 
 <header class="site">
@@ -314,7 +327,7 @@ dialog#cv::backdrop { background: rgba(8, 6, 4, .6); backdrop-filter: blur(4px);
         <div class="ring"></div>
         <div class="photo">
           <span class="mono" id="mono">TO</span>
-          <img id="pdp" alt="Tasnim Oueslati" src="https://github.com/tasneem-oueslati/portfolio/blob/main/pdp.png?raw=true" hidden>
+          <img id="pdp" alt="Tasnim Oueslati" src="pdp.png" hidden>
         </div>
         <div class="badge"><b>ESSECT</b><span data-i18n="hero.badge">3ème année · Business Computing</span></div>
       </div>
@@ -781,4 +794,5 @@ document.getElementById('formNote').addEventListener('click', e => {
 const savedLang = store.get('to-lang');
 applyLang(savedLang === 'en' ? 'en' : 'fr');
 </script>
-
+</body>
+</html>
