@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary">
 <style>html{padding:0}body{margin:0}img{max-width:100%}</style>
 <title>Tasnim Oueslati</title>
-<meta name="claude:search" content="Personal portfolio of Tasnim Oueslati, a third-year Business Computing student at ESSECT. Visitors browse her skills, eleven academic projects filterable by category, Coursera certifications with verify links, and contact details. Elegant black, gold and nude design with a light/dark toggle, French/English switch and interactive gold particles. A developer CV website.">
+<meta name="claude:search" content="Personal portfolio of Tasnim Oueslati, a third-year Business Computing student at ESSECT. Visitors browse her skills, twelve academic projects filterable by category, Coursera certifications with verify links, and contact details. Elegant black, gold and nude design with a light/dark toggle, French/English switch and interactive gold particles. A developer CV website.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap">
@@ -175,6 +175,10 @@ h2 em { color: var(--gold); }
 .project .num { font-family: var(--font-display); font-size: 1.1rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .project h3 { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.55rem; line-height: 1.15; overflow-wrap: anywhere; }
 .project p { margin: 0; color: var(--muted); font-size: .92rem; flex: 1; }
+.pill { font-size: .68rem; font-weight: 600; letter-spacing: .06em; padding: 3px 9px; border-radius: var(--r-pill); border: 1px solid var(--line-strong); color: var(--gold); white-space: nowrap; }
+.project .meta { display: flex; flex-wrap: wrap; gap: 6px; }
+.project .code { align-self: flex-start; font-size: .82rem; font-weight: 600; text-decoration: none; color: var(--fg); border-bottom: 1px solid var(--line-strong); padding-bottom: 2px; }
+.project .code:hover { color: var(--gold); border-color: var(--gold); }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 6px; border-top: 1px dashed var(--line); }
 .tag { font-size: .72rem; font-weight: 600; padding: 4px 10px; border-radius: 6px; color: var(--rose); background: color-mix(in srgb, var(--rose) 12%, transparent); }
 
@@ -352,7 +356,7 @@ dialog#cv::backdrop { background: rgba(8, 6, 4, .6); backdrop-filter: blur(4px);
       <div class="sec-head reveal">
         <div>
           <div class="eyebrow" data-i18n="projects.eyebrow">Projets académiques · 2023–2026</div>
-          <h2 data-i18n-html="projects.title">Onze projets, <em>un parcours</em></h2>
+          <h2 data-i18n-html="projects.title">Douze projets, <em>un parcours</em></h2>
         </div>
         <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
       </div>
@@ -467,7 +471,10 @@ const PROJECTS = [
   { name: 'ChallengeHub', cats: ['web'], tags: ['PHP', 'OOP', 'MVC'],
     fr: "Application web développée en programmation orientée objet selon l'architecture MVC.",
     en: 'Web application built with object-oriented programming and the MVC architecture.' },
-  { name: 'Laravel E-commerce', cats: ['web'], tags: ['Laravel', 'PHP'],
+  { name: 'FocusMap', cats: ['web'], tags: ['Laravel', 'PHP', 'MySQL', 'Leaflet', 'Bootstrap'], link: 'https://github.com/tasneem-oueslati/focusmap',
+    fr: "Application web de suivi d'objectifs : étapes, progression en pourcentage, badges et carte pour localiser chaque objectif. Authentification, droits d'accès et suggestions d'étapes par IA (facultatif).",
+    en: 'Goal-tracking web app: steps, progress percentage, badges and a map to locate each goal. Authentication, access rules and optional AI step suggestions.' },
+  { name: 'Laravel E-commerce', cats: ['web'], tags: ['Laravel', 'PHP'], status: 'wip',
     fr: 'Site e-commerce avec gestion des produits et des achats en ligne.',
     en: 'E-commerce website with product and online shopping management features.' },
   { name: 'Bloom Accessories', cats: ['erp'], tags: ['Odoo'],
@@ -480,8 +487,9 @@ const PROJECTS = [
     fr: "Application desktop pour soutenir la productivité et l'organisation personnelle.",
     en: 'Desktop application designed to support productivity and personal organization.' },
   { name: 'CampusSave', cats: ['web', 'mobile'], tags: ['React.js', 'Flutter', 'Node.js', 'Express', 'Firebase'],
-    fr: 'Plateforme qui met en relation étudiants et restaurants pour acheter les invendus à prix réduit, avec réservation et paiement électronique.',
-    en: 'Platform connecting students with restaurants to buy unsold food at reduced prices, with reservations and electronic payment.' },
+    team: true,
+    fr: 'Plateforme qui met en relation étudiants et restaurants pour acheter les invendus à prix réduit, avec réservation et paiement électronique simulé.',
+    en: 'Platform connecting students with restaurants to buy unsold food at reduced prices, with reservations and simulated electronic payment.' },
   { name: 'Mon CVAPP', cats: ['mobile'], tags: ['Flutter', 'Dart'],
     fr: "Application mobile pour créer et présenter un CV personnel.",
     en: 'Mobile application for creating and presenting a personal CV.' },
@@ -516,7 +524,7 @@ const I18N = {
     'skills.eyebrow': 'Compétences', 'skills.title': 'Du code au <em>business</em>',
     'skills.lead': "Des langages de programmation aux ERP, en passant par la création visuelle : une boîte à outils pensée pour l'informatique de gestion.",
     'skills.count': n => n + (n > 1 ? ' compétences' : ' compétence'),
-    'projects.eyebrow': 'Projets académiques · 2023–2026', 'projects.title': 'Onze projets, <em>un parcours</em>',
+    'projects.eyebrow': 'Projets académiques · 2023–2026', 'projects.title': 'Douze projets, <em>un parcours</em>', 'proj.code': 'Voir le code', 'proj.wip': 'En cours', 'proj.team': 'Projet en équipe',
     'certs.eyebrow': 'Certifications', 'certs.title': 'Certifiée par <em>Coursera</em>',
     'certs.lead': 'Chaque certificat peut être vérifié en ligne grâce à son identifiant officiel.', 'certs.verify': 'Vérifier',
     'contact.eyebrow': 'Contact', 'contact.title': 'Travaillons <em>ensemble</em>',
@@ -538,7 +546,7 @@ const I18N = {
     'skills.eyebrow': 'Skills', 'skills.title': 'From code to <em>business</em>',
     'skills.lead': 'From programming languages to ERP systems and visual design: a toolkit built for business computing.',
     'skills.count': n => n + (n > 1 ? ' skills' : ' skill'),
-    'projects.eyebrow': 'Academic projects · 2023–2026', 'projects.title': 'Eleven projects, <em>one journey</em>',
+    'projects.eyebrow': 'Academic projects · 2023–2026', 'projects.title': 'Twelve projects, <em>one journey</em>', 'proj.code': 'View code', 'proj.wip': 'In progress', 'proj.team': 'Team project',
     'certs.eyebrow': 'Certifications', 'certs.title': 'Certified on <em>Coursera</em>',
     'certs.lead': 'Every certificate can be verified online with its official ID.', 'certs.verify': 'Verify',
     'contact.eyebrow': 'Contact', 'contact.title': "Let's work <em>together</em>",
@@ -585,7 +593,9 @@ function renderProjects() {
       <div class="top"><span class="cat">${p.cats.map(c => CATS[c][lang]).join(' · ')}</span><span class="num">${String(i + 1).padStart(2, '0')}</span></div>
       <h3>${esc(p.name)}</h3>
       ${p.sub ? `<span class="cat" style="letter-spacing:.06em;text-transform:none;font-size:.8rem">${esc(p.sub[lang])}</span>` : ''}
+      ${(p.status || p.team) ? `<div class="meta">${p.status ? `<span class="pill">${t('proj.wip')}</span>` : ''}${p.team ? `<span class="pill">${t('proj.team')}</span>` : ''}</div>` : ''}
       <p>${esc(p[lang])}</p>
+      ${p.link ? `<a class="code" href="${p.link}" target="_blank" rel="noopener">${t('proj.code')} →</a>` : ''}
       <div class="tags">${p.tags.map(tg => `<span class="tag">${esc(L(tg))}</span>`).join('')}</div>
     </article>`).join('');
 }
@@ -696,7 +706,7 @@ function cvText() {
   const line = '─'.repeat(44);
   const fr = lang === 'fr';
   const skills = SKILLS.map(s => `• ${s[lang]} : ${s.items.map(L).join(', ')}`).join('\n');
-  const projects = PROJECTS.map(p => `• ${p.name} (${p.tags.map(L).join(', ')})\n  ${p[lang]}`).join('\n');
+  const projects = PROJECTS.map(p => `• ${p.name} (${p.tags.map(L).join(', ')})\n  ${p[lang]}${p.link ? '\n  ' + p.link : ''}`).join('\n');
   const certs = CERTS.map(c => `• ${c.title} | ${c.org} | ${fmtDate(c.date)}\n  https://coursera.org/verify/${c.id}`).join('\n');
   return `TASNIM OUESLATI
 ${fr ? 'Étudiante en 3ème année Business Computing | ESSECT | 2026/2027' : '3rd-year Business Computing student | ESSECT | 2026/2027'}
