@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary">
 <style>html{padding:0}body{margin:0}img{max-width:100%}</style>
 <title>Tasnim Oueslati</title>
-<meta name="claude:search" content="Personal portfolio of Tasnim Oueslati, a third-year Business Computing student at ESSECT. Visitors browse her skills, twelve academic projects filterable by category, Coursera certifications with verify links, and contact details. Elegant black, gold and nude design with a light/dark toggle, French/English switch and interactive gold particles. A developer CV website.">
+<meta name="claude:search" content="Personal portfolio of Tasnim Oueslati, a third-year Business Computing student at ESSECT. Visitors browse her skills, thirteen academic projects filterable by category, Coursera certifications with verify links, and contact details. Elegant black, gold and nude design with a light/dark toggle, French/English switch and interactive gold particles. A developer CV website.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap">
@@ -355,8 +355,8 @@ dialog#cv::backdrop { background: rgba(8, 6, 4, .6); backdrop-filter: blur(4px);
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
-          <div class="eyebrow" data-i18n="projects.eyebrow">Projets académiques · 2023–2026</div>
-          <h2 data-i18n-html="projects.title">Douze projets, <em>un parcours</em></h2>
+          <div class="eyebrow" data-i18n="projects.eyebrow">Projets académiques · 2023–2027</div>
+          <h2 data-i18n-html="projects.title">Treize projets, <em>un parcours</em></h2>
         </div>
         <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
       </div>
@@ -464,10 +464,13 @@ const SKILLS = [
 
 const CATS = {
   all: { fr: 'Tous', en: 'All' }, web: { fr: 'Web', en: 'Web' }, mobile: { fr: 'Mobile', en: 'Mobile' },
-  erp: { fr: 'ERP', en: 'ERP' }, desktop: { fr: 'Desktop', en: 'Desktop' }, other: { fr: 'Autres', en: 'Other' }
+  erp: { fr: 'ERP', en: 'ERP' }, ia: { fr: 'Data & IA', en: 'Data & AI' }, desktop: { fr: 'Desktop', en: 'Desktop' }, other: { fr: 'Autres', en: 'Other' }
 };
 
 const PROJECTS = [
+  { name: 'Prédiction d\'achat (Machine Learning)', cats: ['ia'], tags: ['Python', 'scikit-learn', 'pandas', 'Machine Learning'], link: 'https://github.com/tasneem-oueslati/projet-ia-online-shoppers',
+    fr: "Projet de machine learning : prédire si un visiteur d'un site e-commerce va acheter (12 330 sessions). Exploration, prétraitement, comparaison de quatre modèles et évaluation : la forêt aléatoire obtient le meilleur résultat (F1 0,68, AUC 0,93).",
+    en: 'Machine learning project: predicting whether an e-commerce visitor will buy (12,330 sessions). Exploration, preprocessing, comparison of four models and evaluation: the random forest performs best (F1 0.68, AUC 0.93).' },
   { name: 'ChallengeHub', cats: ['web'], tags: ['PHP', 'OOP', 'MVC'], link: 'https://github.com/tasneem-oueslati/projet-web2-challengehub',
     team: true,
     fr: "Application web développée en programmation orientée objet selon l'architecture MVC.",
@@ -491,8 +494,8 @@ const PROJECTS = [
     en: 'Desktop application designed to support productivity and personal organization.' },
   { name: 'CampusSave', cats: ['web', 'mobile'], tags: ['React.js', 'Flutter', 'Node.js', 'Express', 'Firebase'], link: 'https://github.com/tasneem-oueslati/campussave',
     team: true,
-    fr: 'Plateforme qui met en relation étudiants et restaurants pour acheter les invendus à prix réduit, avec réservation et paiement électronique simulé.',
-    en: 'Platform connecting students with restaurants to buy unsold food at reduced prices, with reservations and simulated electronic payment.' },
+    fr: 'Plateforme qui met en relation étudiants et restaurants pour acheter les invendus à prix réduit, avec réservation et paiement électronique simulé. J\'ai développé l\'application mobile Flutter et le module de paiement (mobile, web et backend).',
+    en: 'Platform connecting students with restaurants to buy unsold food at reduced prices, with reservations and simulated electronic payment. I built the Flutter mobile app and the payment module (mobile, web and backend).' },
   { name: 'Mon CVAPP', cats: ['mobile'], tags: ['Flutter', 'Dart'],
     fr: "Application mobile pour créer et présenter un CV personnel.",
     en: 'Mobile application for creating and presenting a personal CV.' },
@@ -527,7 +530,7 @@ const I18N = {
     'skills.eyebrow': 'Compétences', 'skills.title': 'Du code au <em>business</em>',
     'skills.lead': "Des langages de programmation aux ERP, en passant par la création visuelle : une boîte à outils pensée pour l'informatique de gestion.",
     'skills.count': n => n + (n > 1 ? ' compétences' : ' compétence'),
-    'projects.eyebrow': 'Projets académiques · 2023–2026', 'projects.title': 'Douze projets, <em>un parcours</em>', 'proj.code': 'Voir le code', 'proj.wip': 'En cours', 'proj.team': 'Projet en équipe',
+    'projects.eyebrow': 'Projets académiques · 2023–2027', 'projects.title': 'Treize projets, <em>un parcours</em>', 'proj.code': 'Voir le code', 'proj.wip': 'En cours', 'proj.team': 'Projet en équipe',
     'certs.eyebrow': 'Certifications', 'certs.title': 'Certifiée par <em>Coursera</em>',
     'certs.lead': 'Chaque certificat peut être vérifié en ligne grâce à son identifiant officiel.', 'certs.verify': 'Vérifier',
     'contact.eyebrow': 'Contact', 'contact.title': 'Travaillons <em>ensemble</em>',
@@ -549,7 +552,7 @@ const I18N = {
     'skills.eyebrow': 'Skills', 'skills.title': 'From code to <em>business</em>',
     'skills.lead': 'From programming languages to ERP systems and visual design: a toolkit built for business computing.',
     'skills.count': n => n + (n > 1 ? ' skills' : ' skill'),
-    'projects.eyebrow': 'Academic projects · 2023–2026', 'projects.title': 'Twelve projects, <em>one journey</em>', 'proj.code': 'View code', 'proj.wip': 'In progress', 'proj.team': 'Team project',
+    'projects.eyebrow': 'Academic projects · 2023–2027', 'projects.title': 'Thirteen projects, <em>one journey</em>', 'proj.code': 'View code', 'proj.wip': 'In progress', 'proj.team': 'Team project',
     'certs.eyebrow': 'Certifications', 'certs.title': 'Certified on <em>Coursera</em>',
     'certs.lead': 'Every certificate can be verified online with its official ID.', 'certs.verify': 'Verify',
     'contact.eyebrow': 'Contact', 'contact.title': "Let's work <em>together</em>",
@@ -723,7 +726,7 @@ ${line}
 ${fr ? 'COMPÉTENCES' : 'SKILLS'}
 ${skills}
 ${line}
-${fr ? 'PROJETS ACADÉMIQUES (2023–2026)' : 'ACADEMIC PROJECTS (2023–2026)'}
+${fr ? 'PROJETS ACADÉMIQUES (2023–2027)' : 'ACADEMIC PROJECTS (2023–2027)'}
 ${projects}
 ${line}
 CERTIFICATIONS
